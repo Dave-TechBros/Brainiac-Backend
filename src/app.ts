@@ -25,7 +25,8 @@ import { adminRouter } from './modules/admin/routes.js'
 export function createApp() {
   const app = express()
   app.set('trust proxy', 1)
-  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }))
+  const helmetMiddleware = helmet as unknown as (options?: { crossOriginResourcePolicy?: { policy?: string } }) => express.RequestHandler
+  app.use(helmetMiddleware({ crossOriginResourcePolicy: { policy: 'cross-origin' } }))
   app.use(cors({
     origin(origin, callback) {
       if (!origin || env.corsOrigins.includes(origin) || env.corsOrigins.includes('*')) return callback(null, true)
