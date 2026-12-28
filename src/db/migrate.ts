@@ -1,8 +1,9 @@
+import path from 'node:path'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import { db, pool } from './index.js'
 
 async function main() {
-  await migrate(db, { migrationsFolder: './src/db/migrations' })
+  await migrate(db, { migrationsFolder: path.resolve(process.cwd(), 'src/db/migrations') })
   console.log('Migrations applied')
   await pool.end()
 }
